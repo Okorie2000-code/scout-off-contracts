@@ -36,11 +36,26 @@ pub enum ProgressError {
     /// `accept_admin` called before an admin transfer was proposed.
     PendingAdminNotSet = 10,
 
+    // ── Migration ──
+    /// Migration window is not currently active on this contract.
+    /// Call `open_migration_window` (admin-only) before seeding state.
+    MigrationNotActive = 11,
+    /// A `HistoryEntry` already exists at `(player_id, history_index)` with
+    /// different content. Identical replays are no-ops; conflicting replays
+    /// are rejected to prevent silent overwriting of committed history.
+    HistoryAlreadyExists = 12,
+    /// The Merkle root independently recomputed from the seeded history does
+    /// not match the `expected_root` supplied by the caller.
+    /// The transaction is atomically rolled back — no partial state escapes.
+    MerkleRootMismatch = 13,
+    /// The supplied `history_index` is either zero, non-contiguous (gap in
+    /// sequence), or would overwrite an existing entry at a different position.
+    InvalidHistoryIndex = 14,
     // ── Archival recovery ──
     /// `restore_player_level_record` targeted a player-level entry whose
     /// archival grace period has fully elapsed (evicted, not merely archived)
     /// and is unrecoverable.
-    PlayerLevelRecordEvicted = 11,
+    PlayerLevelRecordEvicted = 15,
 }
 
 impl AdminError for ProgressError {
@@ -65,5 +80,10 @@ mod tests {
         assert_eq!(ProgressError::Overflow as u32, 8);
         assert_eq!(ProgressError::RegistrationCallFailed as u32, 9);
         assert_eq!(ProgressError::PendingAdminNotSet as u32, 10);
+        assert_eq!(ProgressError::MigrationNotActive as u32, 11);
+        assert_eq!(ProgressError::HistoryAlreadyExists as u32, 12);
+        assert_eq!(ProgressError::MerkleRootMismatch as u32, 13);
+        assert_eq!(ProgressError::InvalidHistoryIndex as u32, 14);
+        assert_eq!(ProgressError::PlayerLevelRecordEvicted as u32, 15);
     }
 }

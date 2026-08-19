@@ -1,5 +1,7 @@
-use soroban_sdk::{contracttype, Address, String, Vec, Bytes};
+use soroban_sdk::{contracttype, Address, Bytes, BytesN, String, Vec};
 
+/// Bound on tracked migration nonces per wallet (documented design limit).
+#[allow(dead_code)]
 const MAX_MIGRATION_NONCES: u32 = 1024;
 
 pub use scoutchain_shared_types::{ContractHealth, ProgressLevel, WiringLink};
@@ -31,7 +33,7 @@ pub struct MigrationAuthorization {
     pub expires_at: u64,
     /// ed25519 signature over the canonical message:
     /// `wallet || role || profile_data_hash || new_contract_hint || nonce || expires_at`
-    pub signature: Bytes,
+    pub signature: BytesN<64>,
 }
 
 /// Basic player vitals stored on-chain
