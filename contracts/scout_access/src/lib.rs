@@ -2,13 +2,9 @@
 mod errors;
 mod events;
 mod types;
-use types::{
-    ContactRecord, DataKey, FeeConfigHistoryEntry, FeeConfigProposal, ProContactPeriod,
-    ScoutAccessWiringState, Subscription, TrialEscrow, TrialOffer,
-};
-
 pub use errors::ScoutAccessError;
-pub use types::{FeeConfig, SubscriptionTier};
+pub use types::{ContactRecord, DataKey, FeeConfig, FeeConfigHistoryEntry, Subscription, SubscriptionTier, TrialEscrow, TrialOffer};
+use types::{FeeConfigProposal, ProContactPeriod, ScoutAccessWiringState};
 
 
 use soroban_sdk::{contract, contractimpl, token, Address, Env, String, Vec};
@@ -4413,6 +4409,7 @@ mod tests {
         let validator = Address::generate(&env);
         ver_client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4501,6 +4498,7 @@ mod tests {
         let validator = Address::generate(&env);
         ver_client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );

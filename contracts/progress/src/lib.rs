@@ -1434,6 +1434,7 @@ mod tests {
                 let milestone_validator = Address::generate(&env);
                 ver_client.register_validator(
                     &milestone_validator,
+                    &String::from_str(&env, "Default Academy"),
                     &String::from_str(&env, "Test License"),
                     &soroban_sdk::vec![&env],
                 );
@@ -2002,6 +2003,7 @@ mod tests {
         let milestone_validator = Address::generate(&env);
         ver_client.register_validator(
             &milestone_validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Test License"),
             &soroban_sdk::vec![&env],
         );
@@ -2225,6 +2227,7 @@ mod tests {
         let validator = Address::generate(&env);
         ver_client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &soroban_sdk::String::from_str(&env, "UEFA-B-License"),
             &soroban_sdk::vec![&env],
         );

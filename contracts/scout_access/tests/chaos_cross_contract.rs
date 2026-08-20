@@ -135,11 +135,13 @@ fn build_harness() -> ChaosHarness {
     verification.register_validator(
         &v0,
         &String::from_str(&env, "UEFA-B-License-A"),
+        &String::from_str(&env, "Default Academy"),
         &soroban_sdk::Vec::new(&env),
     );
     verification.register_validator(
         &v1,
         &String::from_str(&env, "UEFA-B-License-B"),
+        &String::from_str(&env, "Default Academy"),
         &soroban_sdk::Vec::new(&env),
     );
 

@@ -323,7 +323,7 @@ impl VerificationContract {
         env: Env,
         reg_contract: Address,
     ) -> Result<(), VerificationError> {
-        require_admin(&env, &DataKey::Admin, ADMIN_BUMP_LEDGERS)?;
+        let admin = require_admin(&env, &DataKey::Admin, ADMIN_BUMP_LEDGERS)?;
         if env
             .storage()
             .instance()
@@ -3889,6 +3889,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Academy Director"),
             &Vec::new(&env),
         );
@@ -3947,6 +3948,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Academy Director"),
             &Vec::new(&env),
         );
@@ -3996,6 +3998,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Senior Coach"),
             &Vec::new(&env),
         );
@@ -4046,6 +4049,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Senior Coach"),
             &Vec::new(&env),
         );
@@ -4084,11 +4088,13 @@ mod tests {
         let v2 = Address::generate(&env);
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Pro Coach AA"),
             &Vec::new(&env),
         );
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Pro Coach BB"),
             &Vec::new(&env),
         );
@@ -4135,6 +4141,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4176,11 +4183,13 @@ mod tests {
         let v2 = Address::generate(&env);
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-CoachA"),
             &Vec::new(&env),
         );
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-CoachB"),
             &Vec::new(&env),
         );
@@ -4229,6 +4238,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA B License"),
             &Vec::new(&env),
         );
@@ -4259,6 +4269,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4291,11 +4302,12 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
         let reason: Option<String> = None;
-        client.revoke_validator(&validator, &reason);
+        client.revoke_validator(&validator, &RevocationSeverity::Routine, &reason);
 
         assert!(!client.is_active_validator(&validator));
     }
@@ -4309,11 +4321,12 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
         let reason = Some(String::from_str(&env, "Misconduct and protocol violation"));
-        client.revoke_validator(&validator, &reason);
+        client.revoke_validator(&validator, &RevocationSeverity::Routine, &reason);
 
         assert!(!client.is_active_validator(&validator));
     }
@@ -4328,13 +4341,14 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
         // 129-byte string
         let long_reason = "x".repeat(129);
         let reason = Some(String::from_str(&env, &long_reason));
-        client.revoke_validator(&validator, &reason);
+        client.revoke_validator(&validator, &RevocationSeverity::Routine, &reason);
     }
 
     #[test]
@@ -4347,11 +4361,12 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
         let reason: Option<String> = None;
-        client.revoke_validator(&validator, &reason);
+        client.revoke_validator(&validator, &RevocationSeverity::Routine, &reason);
 
         // Should panic — validator is inactive
         client.approve_milestone(
@@ -4391,11 +4406,13 @@ mod tests {
         let validator2 = Address::generate(&env);
         client.register_validator(
             &validator1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-CoachA"),
             &Vec::new(&env),
         );
         client.register_validator(
             &validator2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-CoachB"),
             &Vec::new(&env),
         );
@@ -4433,6 +4450,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4459,6 +4477,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4728,6 +4747,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -4754,6 +4774,7 @@ mod tests {
         let too_long = "a".repeat(257);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, &too_long),
             &Vec::new(&env),
         );
@@ -4770,6 +4791,7 @@ mod tests {
         let exactly_256 = "a".repeat(256);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, &exactly_256),
             &Vec::new(&env),
         );
@@ -4838,6 +4860,7 @@ mod tests {
         let result = client.try_register_validator(
             &extra,
             &String::from_str(&env, "Credentials"),
+            &String::from_str(&env, "Default Academy"),
             &Vec::new(&env),
         );
         assert_eq!(result, Err(Ok(VerificationError::ValidatorCapReached)));
@@ -4855,22 +4878,25 @@ mod tests {
 
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 1"),
             &Vec::new(&env),
         );
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 2"),
             &Vec::new(&env),
         );
         client.register_validator(
             &v3,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 3"),
             &Vec::new(&env),
         );
 
         let reason: Option<String> = None;
-        client.revoke_validator(&v2, &reason);
+        client.revoke_validator(&v2, &RevocationSeverity::Routine, &reason);
 
         let validators = client.get_validators();
         assert_eq!(validators.len(), 2);
@@ -4893,6 +4919,7 @@ mod tests {
 
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 1"),
             &Vec::new(&env),
         );
@@ -4900,6 +4927,7 @@ mod tests {
 
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 2"),
             &Vec::new(&env),
         );
@@ -4907,20 +4935,21 @@ mod tests {
 
         client.register_validator(
             &v3,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 3"),
             &Vec::new(&env),
         );
         assert_eq!(client.get_active_validator_count(), 3);
 
         let reason: Option<String> = None;
-        client.revoke_validator(&v2, &reason);
+        client.revoke_validator(&v2, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_active_validator_count(), 2);
 
-        client.revoke_validator(&v3, &reason);
+        client.revoke_validator(&v3, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_active_validator_count(), 1);
 
         // Revoking an already-revoked validator should not change the count
-        client.revoke_validator(&v3, &reason);
+        client.revoke_validator(&v3, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_active_validator_count(), 1);
     }
 
@@ -4951,6 +4980,7 @@ mod tests {
 
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 1"),
             &Vec::new(&env),
         );
@@ -4958,6 +4988,7 @@ mod tests {
 
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 2"),
             &Vec::new(&env),
         );
@@ -4965,21 +4996,22 @@ mod tests {
 
         client.register_validator(
             &v3,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 3"),
             &Vec::new(&env),
         );
         assert_active_count_matches_statuses();
 
-        client.revoke_validator(&v2, &reason);
+        client.revoke_validator(&v2, &RevocationSeverity::Routine, &reason);
         assert_active_count_matches_statuses();
 
-        client.revoke_validator(&v3, &reason);
+        client.revoke_validator(&v3, &RevocationSeverity::Routine, &reason);
         assert_active_count_matches_statuses();
 
         client.restore_validator(&v2);
         assert_active_count_matches_statuses();
 
-        client.revoke_validator(&v1, &reason);
+        client.revoke_validator(&v1, &RevocationSeverity::Routine, &reason);
         assert_active_count_matches_statuses();
 
         client.restore_validator(&v3);
@@ -5003,6 +5035,7 @@ mod tests {
         // Register 3 validators
         client.register_validator(
             &v1,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 1"),
             &Vec::new(&env),
         );
@@ -5011,6 +5044,7 @@ mod tests {
 
         client.register_validator(
             &v2,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 2"),
             &Vec::new(&env),
         );
@@ -5019,6 +5053,7 @@ mod tests {
 
         client.register_validator(
             &v3,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Credentials 3"),
             &Vec::new(&env),
         );
@@ -5027,18 +5062,18 @@ mod tests {
 
         // Revoke some validators - total count should remain 3, active count decreases
         let reason: Option<String> = None;
-        client.revoke_validator(&v2, &reason);
+        client.revoke_validator(&v2, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_validator_count(), 3); // total still 3
         assert_eq!(client.get_active_validator_count(), 2); // active decreased to 2
         assert_eq!(client.get_validators().len(), 2); // get_validators() returns active only
 
-        client.revoke_validator(&v3, &reason);
+        client.revoke_validator(&v3, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_validator_count(), 3); // total still 3
         assert_eq!(client.get_active_validator_count(), 1); // active decreased to 1
         assert_eq!(client.get_validators().len(), 1); // get_validators() returns active only
 
         // Revoking an already-revoked validator should not change either count
-        client.revoke_validator(&v3, &reason);
+        client.revoke_validator(&v3, &RevocationSeverity::Routine, &reason);
         assert_eq!(client.get_validator_count(), 3);
         assert_eq!(client.get_active_validator_count(), 1);
     }
@@ -5056,6 +5091,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5078,6 +5114,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5100,6 +5137,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5121,6 +5159,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5143,6 +5182,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5167,6 +5207,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5189,6 +5230,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5227,6 +5269,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5275,6 +5318,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5330,6 +5374,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5387,6 +5432,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5438,6 +5484,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5481,6 +5528,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5519,6 +5567,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5568,6 +5617,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5622,6 +5672,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5667,6 +5718,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5711,6 +5763,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5761,6 +5814,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5824,6 +5878,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5864,6 +5919,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -5923,6 +5979,7 @@ mod tests {
         // Second registration with the same wallet should fail
         let result = client.try_register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Different credentials"),
             &Vec::new(&env),
         );
@@ -6048,11 +6105,13 @@ mod tests {
         let wallet_routine = Address::generate(&env);
         client.register_validator(
             &wallet_cause,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Coach A License"),
             &Vec::new(&env),
         );
         client.register_validator(
             &wallet_routine,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Coach B License"),
             &Vec::new(&env),
         );
@@ -6134,11 +6193,13 @@ mod tests {
         // Register both wallets as validators.
         client.register_validator(
             &active_wallet,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
         client.register_validator(
             &revoked_wallet,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-A-License"),
             &Vec::new(&env),
         );
@@ -6147,7 +6208,7 @@ mod tests {
         // status is plain `Revoked` (any reason other than "Routine" would
         // surface as `RevokedForCause`).
         let reason = Some(String::from_str(&env, "Routine"));
-        client.revoke_validator(&revoked_wallet, &reason);
+        client.revoke_validator(&revoked_wallet, &RevocationSeverity::Routine, &reason);
 
         // Batch-query all three wallets.
         let wallets = soroban_sdk::vec![
@@ -6222,6 +6283,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA-B-License"),
             &Vec::new(&env),
         );
@@ -6310,6 +6372,7 @@ mod tests {
         specs.push_back(String::from_str(&env, "physical-stats"));
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA B License"),
             &specs,
         );
@@ -6396,6 +6459,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "KYC Certificate"),
             &Vec::new(&env),
         );
@@ -6461,6 +6525,7 @@ mod tests {
         specs.push_back(String::from_str(&env, "physical-stats"));
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Coach A License"),
             &specs,
         );
@@ -6488,6 +6553,7 @@ mod tests {
         specs.push_back(String::from_str(&env, "physical-stats"));
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Coach A License"),
             &specs,
         );
@@ -6513,6 +6579,7 @@ mod tests {
         let validator = Address::generate(&env);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "Coach A License"),
             &Vec::new(&env),
         );

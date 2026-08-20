@@ -166,134 +166,6 @@ impl RegistrationContract {
         Ok(())
     }
 
-    /// Admin-only migration seeding: recreate a player profile from exported data.
-    ///
-    /// # Migration use case
-    /// This function exists solely to replay previously exported state onto a
-    /// freshly deployed contract.  It bypasses `wallet.require_auth()` because
-    /// the operator holds only the admin key, not the player's wallet.
-    ///
-    /// # Safety
-    /// - Re-seeding an existing `player_id` is rejected to prevent accidental
-    ///   double-seeding.
-    /// - This function should only be invoked before the contract has served
-    ///   any real wallet-signed registrations; after that point it becomes a
-    ///   backdoor for creating fraudulent profiles.
-    pub fn admin_seed_player(
-        env: Env,
-        player_id: u64,
-        wallet: Address,
-        vitals: PlayerVitals,
-        ipfs_hashes: Vec<String>,
-        registered_at: u64,
-        level: ProgressLevel,
-    ) -> Result<(), ScoutChainError> {
-        let admin = require_admin(&env, &DataKey::Admin, ADMIN_BUMP_LEDGERS)?;
-
-        if env
-            .storage()
-            .persistent()
-            .has(&DataKey::Player(player_id))
-        {
-            return Err(ScoutChainError::AlreadyRegistered);
-        }
-
-        if vitals.position.len() > MAX_STRING_LEN
-            || vitals.region.len() > MAX_STRING_LEN
-            || vitals.nationality.len() > MAX_STRING_LEN
-        {
-            return Err(ScoutChainError::InvalidInput);
-        }
-
-        if ipfs_hashes.is_empty() || ipfs_hashes.len() > MAX_IPFS_HASHES {
-            return Err(ScoutChainError::InvalidInput);
-        }
-
-        let profile = StoredPlayerProfile {
-            player_id,
-            wallet: wallet.clone(),
-            vitals,
-            ipfs_hashes,
-            registered_at,
-            updated_at: registered_at,
-        };
-
-        env.storage()
-            .persistent()
-            .set(&DataKey::Player(player_id), &profile);
-        env.storage()
-            .persistent()
-            .set(&DataKey::PlayerByWallet(wallet.clone()), &player_id);
-
-        let mut player_ids: Vec<u64> = env
-            .storage()
-            .persistent()
-            .get(&DataKey::PlayerIndex)
-            .unwrap_or_else(|| Vec::new(&env));
-        player_ids.push_back(player_id);
-        env.storage()
-            .persistent()
-            .set(&DataKey::PlayerIndex, &player_ids);
-
-        Self::composite_index_add(&env, &level, &profile.vitals.region, player_id);
-
-        events::player_registered(&env, player_id, &wallet);
-        Ok(())
-    }
-
-    /// Admin-only migration seeding: recreate a scout profile from exported data.
-    ///
-    /// # Migration use case
-    /// Same as `admin_seed_player` but for scouts.  Preserves the original
-    /// `scout_id` and `registered_at` timestamp so cross-references remain valid.
-    pub fn admin_seed_scout(
-        env: Env,
-        scout_id: u64,
-        wallet: Address,
-        region: String,
-        verified: bool,
-        registered_at: u64,
-    ) -> Result<(), ScoutChainError> {
-        let admin = require_admin(&env, &DataKey::Admin, ADMIN_BUMP_LEDGERS)?;
-
-        if env
-            .storage()
-            .persistent()
-            .has(&DataKey::Scout(scout_id))
-        {
-            return Err(ScoutChainError::AlreadyRegistered);
-        }
-
-        if region.len() > MAX_REGION_LEN {
-            return Err(ScoutChainError::InvalidInput);
-        }
-
-        let profile = ScoutProfile {
-            scout_id,
-            wallet: wallet.clone(),
-            region,
-            verified,
-            verification: ScoutVerificationRecord {
-                verified,
-                verified_by: None,
-                verified_at: None,
-                evidence_ref: None,
-                method: None,
-            },
-            registered_at,
-        };
-
-        env.storage()
-            .persistent()
-            .set(&DataKey::Scout(scout_id), &profile);
-        env.storage()
-            .persistent()
-            .set(&DataKey::ScoutByWallet(wallet.clone()), &scout_id);
-
-        events::scout_registered(&env, scout_id, &wallet);
-        Ok(())
-    }
-
     /// Upgrade the contract WASM. Admin auth required.
     /// Persistent storage (including Admin) survives this call.
     pub fn upgrade(
@@ -3594,6 +3466,7 @@ mod tests {
         let validator = Address::generate(&env);
         ver_client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA B License"),
             &Vec::new(&env),
         );

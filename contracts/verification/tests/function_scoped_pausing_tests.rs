@@ -40,6 +40,7 @@ fn setup() -> Harness {
     client.initialize(&admin);
     client.register_validator(
         &validator,
+        &String::from_str(&env, "Default Academy"),
         &String::from_str(&env, CREDENTIALS),
         &soroban_sdk::Vec::new(&env),
     );
@@ -247,6 +248,7 @@ fn test_register_validator_works_when_approve_milestone_paused() {
     h.client.register_validator(
         &new_validator,
         &String::from_str(&h.env, CREDENTIALS),
+        &String::from_str(&h.env, "Default Academy"),
         &soroban_sdk::Vec::new(&h.env),
     );
 }
@@ -263,11 +265,13 @@ fn test_batch_register_validators_works_when_approve_milestone_paused() {
             (
                 validator1,
                 String::from_str(&h.env, CREDENTIALS),
+                String::from_str(&h.env, "Default Academy"),
                 soroban_sdk::Vec::new(&h.env),
             ),
             (
                 validator2,
                 String::from_str(&h.env, "UEFA A License"),
+                String::from_str(&h.env, "Default Academy"),
                 soroban_sdk::Vec::new(&h.env),
             ),
         ],
@@ -289,8 +293,7 @@ fn test_revoke_validator_works_when_approve_milestone_paused() {
 
     // revoke_validator should still work
     h.client
-        .revoke_validator(&h.validator, &RevocationSeverity::Routine, &None)
-        .expect("revoke_validator should work while approve_milestone is paused");
+        .revoke_validator(&h.validator, &RevocationSeverity::Routine, &None);
 }
 
 #[test]
@@ -373,6 +376,7 @@ fn test_function_pause_independent_of_whole_contract_pause() {
     h.client.register_validator(
         &new_validator,
         &String::from_str(&h.env, CREDENTIALS),
+        &String::from_str(&h.env, "Default Academy"),
         &soroban_sdk::Vec::new(&h.env),
     );
 

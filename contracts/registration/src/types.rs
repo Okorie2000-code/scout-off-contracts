@@ -246,3 +246,9 @@ pub enum DataKey {
 pub struct RegistrationWiringState {
     pub progress_contract: WiringLink,
 }
+
+impl RegistrationWiringState {
+    pub fn is_fully_wired(&self) -> bool {
+        self.progress_contract.is_configured()
+    }
+}

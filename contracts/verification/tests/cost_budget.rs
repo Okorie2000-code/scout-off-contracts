@@ -144,6 +144,7 @@ fn cost_revoke_validator_cascade_50_limit_at_500_milestones() {
     let validator = Address::generate(&env);
     client.register_validator(
         &validator,
+        &String::from_str(&env, "Default Academy"),
         &String::from_str(&env, "UEFA-A-License-2026"),
         &soroban_sdk::Vec::new(&env),
     );

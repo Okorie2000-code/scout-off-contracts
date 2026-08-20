@@ -161,6 +161,7 @@ mod tests {
         client.initialize(&admin);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA B License"),
             &Vec::new(&env),
         );
@@ -181,6 +182,7 @@ mod tests {
         client.initialize(&admin);
         client.register_validator(
             &validator,
+            &String::from_str(&env, "Default Academy"),
             &String::from_str(&env, "UEFA B License"),
             &Vec::new(&env),
         );
